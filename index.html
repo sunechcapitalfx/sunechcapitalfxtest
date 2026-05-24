@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SunechCapitalfx — Learn Currency Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #1A56DB;
+    --gold-light: #60A5FA;
+    --gold-dark: #1E3A8A;
+    --ink: #0A0F1E;
+    --ink-mid: #111827;
+    --ink-soft: #374151;
+    --cream: #F0F4FF;
+    --cream-dark: #DBEAFE;
+    --green: #1E7A5A;
+    --green-light: #D4EDDA;
+    --red: #DC2626;
+    --red-light: #FEE2E2;
+    --border: rgba(26,86,219,0.25);
+    --ff-display: 'Playfair Display', serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    border-bottom: 2px solid var(--red);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--red) !important;
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media (max-width: 860px) {
+    nav { padding: 0 1.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links {
+      display: none; position: absolute;
+      top: 64px; left: 0; right: 0;
+      background: var(--ink); flex-direction: column;
+      gap: 0; border-top: 1px solid rgba(26,86,219,0.2); z-index: 99;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .nav-links a { display: block; padding: 1rem 1.5rem; font-size: 0.95rem; }
+    .nav-cta { margin: 0.75rem 1.5rem 1rem; display: inline-block; text-align: center; }
+    section { padding: 3.5rem 1.5rem; }
+    .hero { padding: 4rem 1.5rem 3.5rem; }
+    .gloss-grid { columns: 1; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 7rem 3rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(26,86,219,0.1);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: 80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(26,86,219,0.08);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid var(--red);
+    padding: 0.35rem 0.85rem;
+    border-radius: 1px;
+    margin-bottom: 2rem;
+    font-family: var(--ff-mono);
+    background: rgba(220,38,38,0.1);
+  }
+  .hero h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #b91c1c; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--ink-mid);
+    overflow: hidden;
+    height: 42px;
+    display: flex; align-items: center;
+    border-bottom: 1px solid rgba(26,86,219,0.15);
+  }
+  .ticker-track {
+    display: flex;
+    gap: 3rem;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .ticker-item .pair { color: rgba(255,255,255,0.9); font-weight: 400; }
+  .ticker-item .up { color: #4CAF50; }
+  .ticker-item .dn { color: #F44336; }
+
+  /* SECTION LAYOUT */
+  section { padding: 5rem 3rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-family: var(--ff-mono);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--red);
+    margin-bottom: 2.5rem;
+  }
+
+  /* MODULES GRID */
+  .modules { background: var(--cream); }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .module-card {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .module-card:hover {
+    border-color: var(--red);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(220,38,38,0.1);
+  }
+  .module-num {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .module-card h3 {
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .module-card p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.6; }
+  .module-badge {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 2px;
+  }
+  .badge-beginner { background: #EAF7F0; color: var(--green); }
+  .badge-intermediate { background: #FFF8E1; color: #B8860B; }
+  .badge-advanced { background: #FEEFEF; color: var(--red); }
+
+  /* LESSON AREA */
+  .lesson-area { background: var(--ink); color: #fff; }
+  .lesson-area .section-title { color: #fff; }
+  .lesson-area .section-label { color: var(--gold); }
+  .lesson-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2rem; row-gap: 0.5rem;
+  }
+  .lesson-tab {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: var(--ff-body);
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .lesson-tab.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 500;
+  }
+  .lesson-content { display: none; }
+  .lesson-content.active { display: block; }
+  .lesson-card {
+    background: var(--ink-mid);
+    border: 1px solid rgba(26,86,219,0.2);
+    border-radius: 4px;
+    padding: 2.5rem;
+    line-height: 1.8;
+  }
+  .lesson-card h3 {
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--gold-light);
+  }
+  .lesson-card p { color: rgba(255,255,255,0.72); margin-bottom: 1rem; font-size: 0.95rem; }
+  .lesson-card .highlight {
+    background: rgba(26,86,219,0.1);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    border-radius: 0 2px 2px 0;
+    margin: 1.5rem 0;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+  }
+  .pair-example {
+    display: inline-block;
+    font-family: var(--ff-mono);
+    background: rgba(26,86,219,0.15);
+    color: var(--gold-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+  }
+
+  /* CALCULATOR */
+  .calc-area { background: var(--cream-dark); }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-box {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+  .calc-box h3 {
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .form-row { margin-bottom: 1rem; }
+  .form-row label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 0.35rem;
+    font-family: var(--ff-mono);
+  }
+  .form-row input, .form-row select {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--cream-dark);
+    border-radius: 2px;
+    font-family: var(--ff-body);
+    font-size: 0.9rem;
+    background: var(--cream);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-row input:focus, .form-row select:focus { border-color: var(--gold); }
+  .calc-btn {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 2px;
+    font-family: var(--ff-body);
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .calc-btn:hover { background: #b91c1c; }
+  .calc-result {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 2px;
+    font-family: var(--ff-mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    min-height: 48px;
+  }
+  .calc-result .result-val {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--green);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .calc-result .result-val.negative { color: var(--red); }
+
+  /* GLOSSARY */
+  .glossary { background: var(--cream); }
+  .gloss-grid {
+    columns: 2;
+    column-gap: 2rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 640px) { .gloss-grid { columns: 1; } }
+  .gloss-item {
+    break-inside: avoid;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .gloss-term {
+    font-family: var(--ff-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+  .gloss-def { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6; }
+
+  /* QUIZ */
+  .quiz-area { background: var(--ink); }
+  .quiz-area .section-title { color: #fff; }
+  .quiz-area .section-label { color: var(--gold); }
+  .quiz-box {
+    background: var(--ink-mid);
+    border: 1px solid rgba(26,86,219,0.2);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 640px;
+  }
+  .quiz-q {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .quiz-opts { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    padding: 0.85rem 1.2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.2s;
+    text-align: left;
+    font-family: var(--ff-body);
+  }
+  .quiz-opt:hover { border-color: var(--gold); color: var(--gold-light); }
+  .quiz-opt.correct { background: rgba(30,122,90,0.25); border-color: #1E7A5A; color: #6FD4AE; }
+  .quiz-opt.wrong { background: rgba(184,50,50,0.2); border-color: #DC2626; color: #F08080; }
+  .quiz-feedback {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.55);
+    min-height: 2rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .quiz-nav { display: flex; gap: 1rem; align-items: center; }
+  .quiz-next {
+    background: var(--red);
+    border: none;
+    color: #fff;
+    padding: 0.65rem 1.5rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: var(--ff-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    display: none;
+  }
+  .quiz-next:hover { background: #b91c1c; }
+  .quiz-progress { font-family: var(--ff-mono); font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+  /* CHART */
+  .chart-area { background: var(--cream-dark); }
+  .chart-wrap {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  .chart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .chart-header h3 { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 700; }
+  .chart-controls { display: flex; gap: 0.5rem; }
+  .chart-btn {
+    background: transparent;
+    border: 1px solid var(--cream-dark);
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-family: var(--ff-mono);
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .chart-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #forexChart {
+    width: 100%; height: 260px;
+    display: block;
+  }
+  .chart-legend {
+    display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--ink-soft); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(26,86,219,0.2);
+    padding: 3rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  footer p { font-size: 0.82rem; color: rgba(255,255,255,0.3); }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+
+  /* PRICING */
+  .pricing-area {
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-area::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(26,86,219,0.07);
+  }
+  .pricing-area .section-title { color: #fff; }
+  .pricing-area .section-label { color: var(--gold-light); }
+  .pricing-area .divider { background: var(--red); }
+  .pricing-sub {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    position: relative;
+  }
+  .pricing-card {
+    border: 1px solid rgba(26,86,219,0.2);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    transition: border-color 0.25s, transform 0.2s;
+    background: var(--ink-mid);
+  }
+  .pricing-card:hover {
+    border-color: rgba(26,86,219,0.5);
+    transform: translateY(-4px);
+  }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, #0c1a3a 0%, var(--ink-mid) 100%);
+  }
+  .featured-badge {
+    position: absolute;
+    top: -1px; right: 2rem;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 0 0 4px 4px;
+    font-family: var(--ff-mono);
+  }
+  .pricing-tier {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .pricing-card h3 {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .pricing-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  .pricing-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .price-currency {
+    font-family: var(--ff-mono);
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .price-amount {
+    font-family: var(--ff-display);
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .price-period {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    font-family: var(--ff-mono);
+  }
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .pricing-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+  .pricing-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.6rem;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+  .pricing-features li.strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .pricing-btn {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 2px;
+    text-align: center;
+    font-family: var(--ff-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+  }
+  .pricing-btn-outline {
+    background: transparent;
+    border: 1px solid rgba(26,86,219,0.4);
+    color: var(--gold);
+  }
+  .pricing-btn-outline:hover {
+    background: rgba(26,86,219,0.08);
+    border-color: var(--gold);
+  }
+  .pricing-btn-solid {
+    background: var(--red);
+    color: #fff;
+  }
+  .pricing-btn-solid:hover {
+    background: #b91c1c;
+  }
+  .pricing-guarantee {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.3);
+    font-family: var(--ff-mono);
+    letter-spacing: 0.04em;
+  }
+  .pricing-guarantee span { color: rgba(26,86,219,0.6); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.75);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--ink-mid);
+    border: 1px solid rgba(26,86,219,0.35);
+    border-radius: 6px;
+    padding: 2.5rem;
+    max-width: 460px;
+    width: 90%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.25rem;
+    background: none; border: none; color: rgba(255,255,255,0.4);
+    font-size: 1.4rem; cursor: pointer; line-height: 1;
+  }
+  .modal-close:hover { color: #fff; }
+  .modal-title {
+    font-family: var(--ff-display);
+    font-size: 1.35rem; font-weight: 700; color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  .modal-sub { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 1.75rem; }
+  .modal-field { margin-bottom: 1rem; }
+  .modal-field label {
+    display: block; font-size: 0.75rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    margin-bottom: 0.35rem; font-family: var(--ff-mono);
+  }
+  .modal-field input {
+    width: 100%; padding: 0.65rem 0.9rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px; color: #fff;
+    font-family: var(--ff-body); font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-field input:focus { border-color: var(--gold); }
+  .modal-plan-label {
+    background: rgba(26,86,219,0.1);
+    border: 1px solid rgba(26,86,219,0.25);
+    border-radius: 2px; padding: 0.7rem 1rem;
+    margin-bottom: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-plan-label span:first-child { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+  .modal-plan-label span:last-child { font-family: var(--ff-mono); color: var(--gold); font-size: 1rem; }
+  .modal-submit {
+    width: 100%; padding: 0.9rem;
+    background: var(--red); color: #fff;
+    border: none; border-radius: 2px;
+    font-family: var(--ff-body); font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .modal-submit:hover { background: #b91c1c; }
+  .modal-note { font-size: 0.75rem; color: rgba(255,255,255,0.25); text-align: center; margin-top: 0.85rem; }
+
+  /* BANKING DETAILS */
+  .banking-details {
+    background: rgba(26,86,219,0.07);
+    border: 1px solid rgba(26,86,219,0.3);
+    border-radius: 4px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .banking-details-title {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .banking-details-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .banking-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.83rem;
+  }
+  .banking-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .banking-row:first-of-type { padding-top: 0; }
+  .banking-label {
+    color: rgba(255,255,255,0.38);
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .banking-value {
+    color: rgba(255,255,255,0.85);
+    font-family: var(--ff-mono);
+    text-align: right;
+  }
+  .banking-value.highlight-val {
+    color: var(--gold-light);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+
+  /* ABOUT */
+  .about-area { background: var(--ink); }
+  .about-area .section-title { color: #fff; }
+  .about-area .section-label { color: var(--gold); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 1rem; }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text p { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.8; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .stat-box { background: var(--ink-mid); border: 1px solid rgba(26,86,219,0.2); border-radius: 4px; padding: 1.5rem; text-align: center; }
+  .stat-number { font-family: var(--ff-display); font-size: 2.2rem; font-weight: 900; color: var(--gold-light); line-height: 1; margin-bottom: 0.35rem; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); font-family: var(--ff-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* TESTIMONIALS */
+  .testimonials-area { background: var(--cream-dark); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .testi-card { background: #fff; border: 1px solid var(--cream-dark); border-radius: 4px; padding: 1.75rem; }
+  .testi-quote { font-size: 2.5rem; line-height: 1; color: var(--red); font-family: var(--ff-display); margin-bottom: 0.5rem; opacity: 0.6; }
+  .testi-text { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 1.25rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-weight: 700; font-size: 1rem; color: var(--gold-light); flex-shrink: 0; }
+  .testi-name { font-weight: 500; font-size: 0.88rem; color: var(--ink); }
+  .testi-meta { font-size: 0.75rem; color: #888; font-family: var(--ff-mono); }
+  .testi-stars { color: #F59E0B; font-size: 0.8rem; margin-bottom: 0.25rem; }
+
+  /* SAMPLE SIGNAL */
+  .signal-area { background: var(--ink); }
+  .signal-area .section-title { color: #fff; }
+  .signal-area .section-label { color: var(--gold); }
+  .signal-card { background: var(--ink-mid); border: 1px solid rgba(26,86,219,0.3); border-radius: 6px; padding: 2rem; max-width: 560px; font-family: var(--ff-mono); }
+  .signal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .signal-pair { font-size: 1.3rem; color: #fff; font-family: var(--ff-display); font-weight: 700; }
+  .signal-type { padding: 0.3rem 0.9rem; border-radius: 2px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .signal-buy { background: rgba(30,122,90,0.2); color: #6FD4AE; border: 1px solid #1E7A5A; }
+  .signal-rows { display: flex; flex-direction: column; gap: 0.65rem; }
+  .signal-row { display: flex; justify-content: space-between; font-size: 0.85rem; }
+  .signal-row .s-label { color: rgba(255,255,255,0.38); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .signal-row .s-val { color: rgba(255,255,255,0.85); }
+  .signal-row .s-val.green { color: #6FD4AE; }
+  .signal-row .s-val.red { color: #F08080; }
+  .signal-row .s-val.gold { color: var(--gold-light); }
+  .signal-note { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.78rem; color: rgba(255,255,255,0.35); font-family: var(--ff-body); line-height: 1.6; }
+
+  /* FAQ */
+  .faq-area { background: var(--cream); }
+  .faq-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .faq-item { background: #fff; border: 1px solid var(--cream-dark); border-radius: 4px; overflow: hidden; }
+  .faq-q { width: 100%; text-align: left; padding: 1.25rem 1.5rem; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--ff-body); font-size: 0.95rem; font-weight: 500; color: var(--ink); transition: color 0.2s; }
+  .faq-q:hover { color: var(--gold); }
+  .faq-icon { font-size: 1.3rem; color: var(--gold); transition: transform 0.25s; line-height: 1; flex-shrink: 0; margin-left: 1rem; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; padding: 0 1.5rem; }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.25rem; }
+
+  /* CONTACT */
+  .contact-area { background: var(--ink-mid); }
+  .contact-area .section-title { color: #fff; }
+  .contact-area .section-label { color: var(--gold); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 1.5rem; }
+  @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-card { background: var(--ink); border: 1px solid rgba(26,86,219,0.2); border-radius: 4px; padding: 1.75rem; }
+  .contact-card h3 { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon { font-size: 1.1rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .contact-item-label { font-size: 0.72rem; color: rgba(255,255,255,0.35); font-family: var(--ff-mono); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+  .contact-item-val { font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+  .contact-item-val a { color: var(--gold-light); text-decoration: none; }
+  .contact-item-val a:hover { color: var(--gold); }
+  .whatsapp-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: #fff; padding: 0.85rem 1.75rem; border-radius: 2px; font-weight: 500; font-size: 0.92rem; text-decoration: none; transition: background 0.2s, transform 0.15s; margin-top: 1.25rem; }
+  .whatsapp-btn:hover { background: #1da851; transform: translateY(-1px); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Sunech<span>Capital</span>fx</a>
+  <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#modules" onclick="closeNav()">Modules</a></li>
+    <li><a href="#learn" onclick="closeNav()">Lessons</a></li>
+    <li><a href="#tools" onclick="closeNav()">Tools</a></li>
+    <li><a href="#pricing" onclick="closeNav()">Pricing</a></li>
+    <li><a href="#faq" onclick="closeNav()">FAQ</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    <li><a class="nav-cta" href="#pricing" onclick="closeNav()">Join Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag fade-up">Free Forex Education Platform</div>
+    <h1 class="fade-up delay-1">Master the art of <em>currency trading</em></h1>
+    <p class="hero-sub fade-up delay-2">From your first pip to reading live charts — everything you need to understand and trade the world's largest financial market. Free to start, no sign-up required.</p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="#modules" class="btn-primary">Begin Free Course</a>
+      <a href="#tools" class="btn-outline">Try the Calculator</a>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+
+<!-- ABOUT -->
+<section class="about-area" id="about">
+  <div class="section-inner">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">Built by traders, for traders</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Sunech Capital Fx is a South African-based forex education and signals service founded by a full-time currency trader with over 6 years of live market experience across EUR/USD, GBP/USD, USD/JPY, and emerging market pairs including USD/ZAR.</p>
+        <p>We started as a small WhatsApp group sharing trade ideas and grew into a structured platform after seeing how many aspiring traders were getting burned by misinformation and overpriced courses with no real content.</p>
+        <p>Our mission is simple: give every serious trader — regardless of capital size — the education, tools, and live signals needed to trade with confidence and discipline.</p>
+        <p style="color:rgba(255,255,255,0.4); font-size:0.82rem; margin-top:1.5rem;">📍 Based in South Africa &nbsp;·&nbsp; Operating since 2018 &nbsp;·&nbsp; Serving clients across Africa</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">7+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">3–5</div>
+          <div class="stat-label">Signals Daily</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">9</div>
+          <div class="stat-label">Course Modules</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+  <div class="section-inner">
+    <p class="section-label">Curriculum</p>
+    <h2 class="section-title">Your learning path</h2>
+    <div class="divider"></div>
+    <p style="color: var(--ink-soft); max-width: 560px; margin-bottom: 0.5rem;">Nine structured modules taking you from zero knowledge to confident chart analysis. Each module builds on the last.</p>
+    <div class="modules-grid">
+      <div class="module-card" onclick="scrollToLesson('what')">
+        <div class="module-num">01 — Foundations</div>
+        <h3>What Is Forex?</h3>
+        <p>Understand the foreign exchange market, who participates, and how trillions of dollars change hands daily.</p>
+        <span class="module-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('pairs')">
+        <div class="module-num">02 — Pairs</div>
+        <h3>Currency Pairs Explained</h3>
+        <p>Learn majors, minors, and exotics. Understand base vs quote currency and how exchange rates are quoted.</p>
+        <span class="module-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('pips')">
+        <div class="module-num">03 — Pricing</div>
+        <h3>Pips, Lots & Spread</h3>
+        <p>The language of forex pricing. Calculate pip values and understand how transaction costs work.</p>
+        <span class="module-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('analysis')">
+        <div class="module-num">04 — Analysis</div>
+        <h3>Technical vs Fundamental</h3>
+        <p>Two schools of market analysis. Charts and patterns vs economic data and central bank policy.</p>
+        <span class="module-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('candles')">
+        <div class="module-num">05 — Charts</div>
+        <h3>Reading Candlestick Charts</h3>
+        <p>Candlesticks reveal market psychology. Learn patterns that signal potential reversals and continuations.</p>
+        <span class="module-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('indicators')">
+        <div class="module-num">06 — Indicators</div>
+        <h3>RSI, MACD & Moving Averages</h3>
+        <p>The most widely used technical indicators, what they measure, and when to trust them.</p>
+        <span class="module-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('risk')">
+        <div class="module-num">07 — Risk</div>
+        <h3>Risk Management</h3>
+        <p>The single most important skill in trading. Stop-loss placement, position sizing, and the 1% rule.</p>
+        <span class="module-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('plan')">
+        <div class="module-num">08 — Strategy</div>
+        <h3>Building a Trading Plan</h3>
+        <p>How professional traders document their edge and maintain consistency through market conditions.</p>
+        <span class="module-badge badge-advanced">Advanced</span>
+      </div>
+      <div class="module-card" onclick="scrollToLesson('psychology')">
+        <div class="module-num">09 — Psychology</div>
+        <h3>Trader Psychology</h3>
+        <p>Fear, greed, and discipline. The mental game separates profitable traders from the rest.</p>
+        <span class="module-badge badge-advanced">Advanced</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section class="lesson-area" id="learn">
+  <div class="section-inner">
+    <p class="section-label">Interactive Lessons</p>
+    <h2 class="section-title">Study the fundamentals</h2>
+    <div class="divider"></div>
+    <div class="lesson-tabs">
+      <button class="lesson-tab active" onclick="showLesson('what', this)">What Is Forex?</button>
+      <button class="lesson-tab" onclick="showLesson('pairs', this)">Currency Pairs</button>
+      <button class="lesson-tab" onclick="showLesson('pips', this)">Pips &amp; Lots</button>
+      <button class="lesson-tab" onclick="showLesson('analysis', this)">Analysis Types</button>
+      <button class="lesson-tab" onclick="showLesson('candles', this)">Candlesticks</button>
+      <button class="lesson-tab" onclick="showLesson('indicators', this)">Indicators</button>
+      <button class="lesson-tab" onclick="showLesson('risk', this)">Risk Management</button>
+      <button class="lesson-tab" onclick="showLesson('plan', this)">Trading Plan</button>
+      <button class="lesson-tab" onclick="showLesson('psychology', this)">Psychology</button>
+    </div>
+
+    <div class="lesson-content active" id="lesson-what">
+      <div class="lesson-card">
+        <h3>What is the Forex Market?</h3>
+        <p>The foreign exchange market (forex or FX) is where currencies are traded. It's the world's largest and most liquid financial market, with average daily trading volume exceeding <strong style="color:var(--gold-light)">$7.5 trillion</strong>.</p>
+        <div class="highlight">
+          Unlike stock exchanges, forex has no central marketplace. Trading occurs over-the-counter (OTC) — directly between parties via electronic networks — 24 hours a day, five days a week across major financial centres.
+        </div>
+        <p>Major trading sessions follow the sun: <span class="pair-example">Sydney</span> → <span class="pair-example">Tokyo</span> → <span class="pair-example">London</span> → <span class="pair-example">New York</span>. The highest volume occurs when London and New York sessions overlap (13:00–17:00 UTC).</p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Who trades forex?</strong> Central banks, commercial banks, hedge funds, corporations hedging currency exposure, and retail traders like you. Retail trading makes up roughly 5–6% of total volume.</p>
+        <p>Currencies are always traded in pairs. When you buy euros with dollars, you're simultaneously buying EUR and selling USD. The price reflects how much of one currency you need to buy another.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-pairs">
+      <div class="lesson-card">
+        <h3>Understanding Currency Pairs</h3>
+        <p>Every forex trade involves two currencies. The first is the <strong style="color:var(--gold-light)">base currency</strong>, the second is the <strong style="color:var(--gold-light)">quote currency</strong>. The price tells you how much quote currency one unit of base currency buys.</p>
+        <div class="highlight">
+          Example: <span class="pair-example">EUR/USD = 1.0850</span> means 1 Euro buys 1.0850 US Dollars. If you expect the Euro to rise, you buy EUR/USD.
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">Major pairs</strong> always include USD and are the most liquid: <span class="pair-example">EUR/USD</span> <span class="pair-example">GBP/USD</span> <span class="pair-example">USD/JPY</span> <span class="pair-example">USD/CHF</span> <span class="pair-example">AUD/USD</span></p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Minor pairs</strong> (cross pairs) exclude USD but involve major currencies: <span class="pair-example">EUR/GBP</span> <span class="pair-example">EUR/JPY</span> <span class="pair-example">GBP/JPY</span></p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Exotic pairs</strong> combine a major currency with an emerging market currency: <span class="pair-example">USD/ZAR</span> <span class="pair-example">EUR/TRY</span>. These have wider spreads and lower liquidity.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem; margin-top:1rem;">💡 Beginners should stick to major pairs — tighter spreads mean lower costs and more predictable behaviour.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-pips">
+      <div class="lesson-card">
+        <h3>Pips, Lots & Spread</h3>
+        <p>A <strong style="color:var(--gold-light)">pip</strong> (percentage in point) is the smallest standard price movement. For most pairs, it's the 4th decimal place — a move from 1.0850 to 1.0851 is 1 pip.</p>
+        <div class="highlight">
+          Exception: JPY pairs use 2 decimal places. <span class="pair-example">USD/JPY</span> moving from 149.50 to 149.51 is 1 pip.
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">Lot sizes</strong> determine how much currency you're trading:</p>
+        <p>Standard lot = 100,000 units → 1 pip = ~$10 &nbsp;|&nbsp; Mini lot = 10,000 units → 1 pip = ~$1 &nbsp;|&nbsp; Micro lot = 1,000 units → 1 pip = ~$0.10</p>
+        <p>The <strong style="color:var(--gold-light)">spread</strong> is the difference between the bid (sell) price and ask (buy) price. This is the broker's fee. A EUR/USD spread of 1.5 pips means you start each trade at -$15 on a standard lot.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem;">Use the pip calculator in our Tools section to compute exact pip values for any pair and lot size.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-analysis">
+      <div class="lesson-card">
+        <h3>Technical vs Fundamental Analysis</h3>
+        <p><strong style="color:var(--gold-light)">Technical analysis</strong> studies price charts and patterns. The core belief: all known information is already priced in, so price movements and volume tell you everything you need.</p>
+        <p>Tools include: support/resistance levels, trend lines, candlestick patterns, and indicators like RSI and MACD.</p>
+        <div class="highlight">
+          <strong style="color:rgba(255,255,255,0.9)">Fundamental analysis</strong> looks at economic data — interest rates, inflation (CPI), GDP growth, employment figures, and central bank policy. A country raising interest rates typically sees its currency strengthen.
+        </div>
+        <p>Most professional traders use both. Technical analysis helps with <em>timing</em> — when to enter and exit. Fundamental analysis identifies the <em>direction</em> — which currency has the stronger economy behind it.</p>
+        <p>Key fundamental events to watch: <span class="pair-example">FOMC decisions</span> <span class="pair-example">NFP (US jobs report)</span> <span class="pair-example">CPI releases</span> <span class="pair-example">Central bank speeches</span></p>
+      </div>
+
+    <div class="lesson-content" id="lesson-candles">
+      <div class="lesson-card">
+        <h3>Reading Candlestick Charts</h3>
+        <p>Each candlestick represents a time period (1 min, 1 hour, 1 day) and shows four prices: <strong style="color:var(--gold-light)">Open, High, Low, Close</strong>. The body shows the open-close range; the wicks show the high-low extremes.</p>
+        <div class="highlight">
+          A <strong style="color:#6FD4AE">green (bullish)</strong> candle closes higher than it opens — buyers were in control. A <strong style="color:#F08080">red (bearish)</strong> candle closes lower — sellers dominated.
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">Key patterns to learn:</strong></p>
+        <p><span class="pair-example">Doji</span> — open and close are nearly equal, signalling indecision. <span class="pair-example">Hammer</span> — long lower wick, potential reversal at support. <span class="pair-example">Engulfing</span> — a candle that fully engulfs the previous one, strong reversal signal.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem;">💡 Practice reading candles using the chart simulator in the Tools section above.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-indicators">
+      <div class="lesson-card">
+        <h3>RSI, MACD & Moving Averages</h3>
+        <p>Indicators are calculations applied to price data to help identify momentum, trend, and potential reversals. They lag price — they confirm rather than predict.</p>
+        <div class="highlight">
+          <strong style="color:rgba(255,255,255,0.9)">RSI (Relative Strength Index)</strong> measures momentum on a 0–100 scale. Above 70 = potentially overbought (price may fall). Below 30 = potentially oversold (price may rise).
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">MACD</strong> (Moving Average Convergence Divergence) tracks the relationship between two moving averages. When the MACD line crosses above the signal line, it's a bullish signal — and vice versa.</p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Moving Averages (MA)</strong> smooth price action to reveal trends. The 50 MA and 200 MA are the most watched. When price is above the 200 MA, the long-term trend is bullish.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem;">💡 Never rely on one indicator alone. Confluence — multiple indicators agreeing — gives stronger signals.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-risk">
+      <div class="lesson-card">
+        <h3>Risk Management</h3>
+        <p>Risk management is the single most important skill in trading. A great strategy with poor risk management will eventually blow an account. A mediocre strategy with excellent risk management can be profitable.</p>
+        <div class="highlight">
+          <strong style="color:rgba(255,255,255,0.9)">The 1% Rule:</strong> Never risk more than 1–2% of your account on a single trade. On a $1,000 account, that's $10–$20 per trade. This means even 10 consecutive losses only costs you 10–20% of your account.
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">Stop-Loss Placement:</strong> Always set a stop-loss before entering a trade. Place it at a logical level — below support for longs, above resistance for shorts — not just a random pip distance.</p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Risk:Reward Ratio:</strong> Only take trades where potential profit is at least 2× your risk (2:1 RR). This way you can be right only 40% of the time and still be profitable.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem;">💡 Use the Position Size Calculator in the Tools section to calculate your exact lot size before every trade.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-plan">
+      <div class="lesson-card">
+        <h3>Building a Trading Plan</h3>
+        <p>A trading plan is your personal rulebook. Professional traders follow a written plan — it removes emotion from decision-making and creates consistency.</p>
+        <div class="highlight">
+          Your plan should answer: <em>What pairs do I trade? What timeframes? What is my entry signal? Where do I place my stop-loss? What is my take-profit target? How much do I risk per trade?</em>
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">Trading Journal:</strong> Record every trade — entry, exit, reason, result, and emotion. Reviewing your journal monthly reveals patterns: which setups work, which don't, and when you tend to make mistakes.</p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Backtesting:</strong> Test your strategy on historical charts before risking real money. Most platforms allow you to scroll back and simulate trades to see how your rules would have performed.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem;">💡 A plan you follow inconsistently is no plan at all. Discipline in execution matters as much as strategy quality.</p>
+      </div>
+    </div>
+
+    <div class="lesson-content" id="lesson-psychology">
+      <div class="lesson-card">
+        <h3>Trader Psychology</h3>
+        <p>Markets are driven by human emotion — primarily <strong style="color:var(--gold-light)">fear</strong> and <strong style="color:var(--gold-light)">greed</strong>. Understanding your own psychology is as important as understanding charts.</p>
+        <div class="highlight">
+          <strong style="color:rgba(255,255,255,0.9)">The two biggest mistakes:</strong> Cutting winners short (fear of giving back profit) and letting losers run (hope that price will turn around). Both destroy profitability over time.
+        </div>
+        <p><strong style="color:rgba(255,255,255,0.85)">Revenge trading</strong> — taking impulsive trades after a loss to "make it back" — is one of the fastest ways to blow an account. After a loss, step away. Review. Don't react.</p>
+        <p><strong style="color:rgba(255,255,255,0.85)">Overtrading</strong> comes from boredom or the need to "always be in the market." Not trading is a valid decision. The best traders are highly selective — they wait for A+ setups.</p>
+        <p style="color:rgba(255,255,255,0.55); font-size:0.82rem;">💡 Process-focused thinking beats outcome-focused thinking. A well-executed trade that loses is better than a sloppy trade that wins. Judge yourself on process, not results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE CHART SIMULATION -->
+<section class="chart-area" id="charts">
+  <div class="section-inner">
+    <p class="section-label">Chart Reading</p>
+    <h2 class="section-title">Practice reading price action</h2>
+    <div class="divider"></div>
+    <div class="chart-wrap">
+      <div class="chart-header">
+        <h3>EUR/USD — Simulated Price Chart</h3>
+        <div class="chart-controls">
+          <button class="chart-btn active" onclick="setChartType('line', this)">Line</button>
+          <button class="chart-btn" onclick="setChartType('candle', this)">Candle</button>
+        </div>
+      </div>
+      <canvas id="forexChart"></canvas>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1A56DB"></div>EUR/USD</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1E7A5A"></div>20 MA</div>
+        <div class="legend-item" style="font-size:0.75rem; color:#aaa; margin-left:auto;">Educational simulation — not real data</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="calc-area" id="tools">
+  <div class="section-inner">
+    <p class="section-label">Trading Tools</p>
+    <h2 class="section-title">Free calculators</h2>
+    <div class="divider"></div>
+    <div class="calc-grid">
+
+      <div class="calc-box">
+        <h3>Pip Value Calculator</h3>
+        <div class="form-row">
+          <label>Currency Pair</label>
+          <select id="pipPair">
+            <option value="0.0001">EUR/USD</option>
+            <option value="0.0001">GBP/USD</option>
+            <option value="0.01">USD/JPY</option>
+            <option value="0.0001">AUD/USD</option>
+            <option value="0.0001">USD/CHF</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Lot Size</label>
+          <select id="pipLot">
+            <option value="100000">Standard (100,000)</option>
+            <option value="10000">Mini (10,000)</option>
+            <option value="1000">Micro (1,000)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Account Currency</label>
+          <select id="pipCurr">
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>ZAR</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcPip()">Calculate Pip Value</button>
+        <div class="calc-result" id="pipResult">
+          <span style="color:var(--ink-soft); font-size:0.82rem;">Fill in the fields and calculate</span>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h3>Position Size Calculator</h3>
+        <div class="form-row">
+          <label>Account Balance (USD)</label>
+          <input type="number" id="posBalance" placeholder="e.g. 5000" value="5000">
+        </div>
+        <div class="form-row">
+          <label>Risk Per Trade (%)</label>
+          <input type="number" id="posRisk" placeholder="e.g. 1" value="1" min="0.1" max="5" step="0.1">
+        </div>
+        <div class="form-row">
+          <label>Stop Loss (pips)</label>
+          <input type="number" id="posSL" placeholder="e.g. 30" value="30">
+        </div>
+        <div class="form-row">
+          <label>Pip Value (USD)</label>
+          <input type="number" id="posPipVal" placeholder="e.g. 10" value="10">
+        </div>
+        <button class="calc-btn" onclick="calcPosition()">Calculate Position Size</button>
+        <div class="calc-result" id="posResult">
+          <span style="color:var(--ink-soft); font-size:0.82rem;">Fill in the fields and calculate</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SAMPLE SIGNAL -->
+<section class="signal-area" id="sample-signal">
+  <div class="section-inner">
+    <p class="section-label">What You Get</p>
+    <h2 class="section-title">This is what a signal looks like</h2>
+    <div class="divider"></div>
+    <p style="color:rgba(255,255,255,0.5); font-size:0.95rem; margin-bottom:2rem; max-width:520px; font-weight:300;">Every signal includes full trade details with reasoning. No vague tips — precise levels with context so you always know the why.</p>
+    <div class="signal-card">
+      <div class="signal-header">
+        <span class="signal-pair">GBP/USD</span>
+        <span class="signal-type signal-buy">BUY</span>
+      </div>
+      <div class="signal-rows">
+        <div class="signal-row">
+          <span class="s-label">Entry Price</span>
+          <span class="s-val gold">1.2680 – 1.2695</span>
+        </div>
+        <div class="signal-row">
+          <span class="s-label">Stop Loss</span>
+          <span class="s-val red">1.2640 &nbsp;(–40 pips)</span>
+        </div>
+        <div class="signal-row">
+          <span class="s-label">Take Profit 1</span>
+          <span class="s-val green">1.2760 &nbsp;(+70 pips)</span>
+        </div>
+        <div class="signal-row">
+          <span class="s-label">Take Profit 2</span>
+          <span class="s-val green">1.2820 &nbsp;(+130 pips)</span>
+        </div>
+        <div class="signal-row">
+          <span class="s-label">Risk:Reward</span>
+          <span class="s-val">1 : 1.75 &nbsp;/&nbsp; 1 : 3.25</span>
+        </div>
+        <div class="signal-row">
+          <span class="s-label">Timeframe</span>
+          <span class="s-val">H4 setup</span>
+        </div>
+      </div>
+      <div class="signal-note">
+        <strong style="color:rgba(255,255,255,0.6)">Analysis:</strong> Price has bounced off the 1.2680 demand zone three times on the daily chart. RSI showing bullish divergence on H4. London session open momentum expected. Move TP1 stop to break-even once triggered.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="glossary" id="glossary">
+  <div class="section-inner">
+    <p class="section-label">Reference</p>
+    <h2 class="section-title">Forex glossary</h2>
+    <div class="divider"></div>
+    <div class="gloss-grid">
+      <div class="gloss-item"><div class="gloss-term">Ask Price</div><div class="gloss-def">The price at which a broker will sell a currency pair to you. Always slightly higher than the bid price.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Bid Price</div><div class="gloss-def">The price at which a broker will buy a currency pair from you. Always slightly lower than the ask price.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Pip</div><div class="gloss-def">The smallest standard price increment. For most pairs, the 4th decimal place. Short for "percentage in point".</div></div>
+      <div class="gloss-item"><div class="gloss-term">Spread</div><div class="gloss-def">The difference between ask and bid price. This is the broker's fee — the tighter, the better for the trader.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Leverage</div><div class="gloss-def">Borrowing capital from a broker to control larger positions. 100:1 leverage means $100 controls $10,000. Amplifies both gains and losses.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Margin</div><div class="gloss-def">The deposit required to open and maintain a leveraged position. Not a cost — collateral held by the broker.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Stop-Loss</div><div class="gloss-def">An order to automatically close a trade at a predefined loss level. Essential risk management tool.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Take Profit</div><div class="gloss-def">An order to automatically close a trade when it reaches a target profit level.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Lot</div><div class="gloss-def">The standardised unit of trading. Standard lot = 100,000 units of base currency.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Liquidity</div><div class="gloss-def">How easily an asset can be bought or sold without affecting its price. Forex is the most liquid market globally.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Bull Market</div><div class="gloss-def">A market trending upward. A "bullish" trader expects prices to rise.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Bear Market</div><div class="gloss-def">A market trending downward. A "bearish" trader expects prices to fall.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Slippage</div><div class="gloss-def">When a trade is executed at a different price than expected, usually during fast-moving markets.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Swap / Rollover</div><div class="gloss-def">Interest paid or earned for holding a position overnight, based on the interest rate differential between currencies.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Support & Resistance</div><div class="gloss-def">Price levels where buying (support) or selling (resistance) pressure is historically strong, causing price to reverse.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Volatility</div><div class="gloss-def">The degree of price fluctuation. High volatility = bigger moves, higher risk and opportunity.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-area" id="quiz">
+  <div class="section-inner">
+    <p class="section-label">Test Your Knowledge</p>
+    <h2 class="section-title">Quick quiz</h2>
+    <div class="divider"></div>
+    <div class="quiz-box">
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFb"></div>
+      <div class="quiz-nav">
+        <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next question →</button>
+        <span class="quiz-progress" id="quizProg"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-area" id="testimonials">
+  <div class="section-inner">
+    <p class="section-label">Member Results</p>
+    <h2 class="section-title">What our members say</h2>
+    <div class="divider"></div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I had tried three other signal services before Sunech. None of them explained the reasoning behind each trade. Here every signal comes with context — I actually understand what I'm following and I'm learning at the same time.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">T</div>
+          <div>
+            <div class="testi-name">Thabo M.</div>
+            <div class="testi-meta">Signals member · Johannesburg</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The mentorship programme changed my approach completely. My mentor identified that I was overtrading and helped me build a proper plan. Within two months my account drawdown dropped significantly and I started taking consistent profits.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">N</div>
+          <div>
+            <div class="testi-name">Nomsa K.</div>
+            <div class="testi-meta">Mentorship member · Cape Town</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The free course alone is worth more than courses I paid thousands of rands for elsewhere. The calculators, the quiz, the lessons — everything is here. I upgraded to Signals after one week because the quality was obvious.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Lungelo D.</div>
+            <div class="testi-meta">Signals member · Durban</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-area" id="pricing">
+  <div class="section-inner">
+    <p class="section-label">Premium Services</p>
+    <h2 class="section-title">Level up with expert guidance</h2>
+    <div class="divider"></div>
+    <p class="pricing-sub">The free course teaches you the language. Our premium tiers give you the edge — live signals and one-on-one mentorship to accelerate your journey.</p>
+
+    <div class="pricing-grid">
+
+      <!-- SIGNALS -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Tier 01</div>
+        <h3>Signals</h3>
+        <p class="pricing-desc">Curated trade setups delivered daily — entry, stop-loss, and take-profit levels included. No guesswork.</p>
+        <div class="pricing-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount">50</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <ul class="pricing-features">
+          <li class="strong">3–5 trade signals per day</li>
+          <li>EUR/USD, GBP/USD, USD/JPY & more</li>
+          <li>Entry price, stop-loss & take-profit levels</li>
+          <li>Risk/reward ratio on every signal</li>
+          <li>Telegram & WhatsApp delivery</li>
+          <li>Weekend market outlook report</li>
+          <li>Access to signals archive (90 days)</li>
+        </ul>
+        <button class="pricing-btn pricing-btn-outline" onclick="openModal('Signals', '$50/month')">Subscribe to Signals</button>
+      </div>
+
+      <!-- MENTORSHIP -->
+      <div class="pricing-card featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="pricing-tier">Tier 02</div>
+        <h3>Mentorship</h3>
+        <p class="pricing-desc">Everything in Signals, plus direct access to a professional trader. Learn while you earn.</p>
+        <div class="pricing-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount">100</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <ul class="pricing-features">
+          <li class="strong">Everything in Signals, plus:</li>
+          <li class="strong">2× weekly live trading sessions (Zoom)</li>
+          <li>Personal trade review & feedback</li>
+          <li>Custom trading plan built for you</li>
+          <li>1-on-1 WhatsApp support (48hr response)</li>
+          <li>Risk management coaching</li>
+          <li>Monthly performance analysis</li>
+          <li>Priority access to new modules</li>
+        </ul>
+        <button class="pricing-btn pricing-btn-solid" onclick="openModal('Mentorship', '$100/month')">Join Mentorship</button>
+      </div>
+
+    </div>
+
+    <p class="pricing-guarantee">
+      <span>✦</span> &nbsp;Cancel anytime. No contracts. No hidden fees. &nbsp;<span>✦</span>
+    </p>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq-area" id="faq">
+  <div class="section-inner">
+    <p class="section-label">Common Questions</p>
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div class="divider"></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I receive signals after subscribing? <span class="faq-icon">+</span></button>
+        <div class="faq-a">After payment is confirmed, you will be added to our private Telegram channel and/or WhatsApp group within 24 hours. Signals are posted there in real time, typically during the London and New York sessions. You will also receive a welcome message with all onboarding details.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need a broker to follow the signals? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes, you will need a live trading account with any reputable broker that supports MetaTrader 4 or 5 (MT4/MT5). Popular options for South African traders include Exness, HFM, and IC Markets. We do not recommend specific brokers but can guide you if you need help choosing.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the average win rate on signals? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Our signals have maintained a historical win rate of approximately 65–70%. However, past performance is not a guarantee of future results. Forex trading always involves risk, and we strongly advise using proper position sizing and never risking more than 1–2% of your account per trade.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I cancel my subscription at any time? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes. There are no contracts or lock-in periods. Simply send us a message on WhatsApp or email before your next monthly renewal date and your subscription will not be renewed. Access continues until the end of your paid period.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do the live Zoom sessions work (Mentorship)? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Mentorship members receive a Zoom link for two live trading sessions per week. Sessions typically run 60–90 minutes and cover live chart analysis, trade planning, and Q&A. Recordings are shared after each session so you never miss one. The schedule is communicated at the start of each month.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I send proof of payment? <span class="faq-icon">+</span></button>
+        <div class="faq-a">After making your EFT payment to the FNB account, send your proof of payment (bank screenshot or PDF) via email to sunechcapitalfx@gmail.com. Use your full name and chosen plan (Signals or Mentorship) as the payment reference. You will receive confirmation within 24 hours.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is this suitable for complete beginners? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Absolutely. The free course starts from zero — no prior trading knowledge required. We recommend completing at least Modules 1–4 before subscribing to Signals, so you understand how to read and execute the trade setups correctly. The Mentorship programme is designed to meet you exactly where you are.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-area" id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contact &amp; support</h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Direct Contact</h3>
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val"><a href="mailto:sunechcapitalfx@gmail.com">sunechcapitalfx@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✈</span>
+          <div>
+            <div class="contact-item-label">Telegram Channel</div>
+            <div class="contact-item-val"><a href="https://t.me/SunechCapitalfxx" target="_blank" rel="noopener">t.me/SunechCapitalfxx</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">𝕏</span>
+          <div>
+            <div class="contact-item-label">X (Twitter)</div>
+            <div class="contact-item-val"><a href="https://x.com/sunechcapitalfx?s=21" target="_blank" rel="noopener">@sunechcapitalfx</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">South Africa &nbsp;·&nbsp; Response within 24 hrs</div>
+          </div>
+        </div>
+        <a class="whatsapp-btn" href="https://wa.me/27624200902" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-card">
+        <h3>Payment Reference Guide</h3>
+        <div class="contact-item">
+          <span class="contact-icon">💳</span>
+          <div>
+            <div class="contact-item-label">Step 1</div>
+            <div class="contact-item-val">Make EFT to FNB account 63043882968 (branch 250655)</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🏷</span>
+          <div>
+            <div class="contact-item-label">Step 2 — Reference Format</div>
+            <div class="contact-item-val" style="font-family:var(--ff-mono); color:var(--gold-light);">YourName-Signals &nbsp;or&nbsp; YourName-Mentorship</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📧</span>
+          <div>
+            <div class="contact-item-label">Step 3 — Send Proof of Payment</div>
+            <div class="contact-item-val"><a href="mailto:sunechcapitalfx@gmail.com">sunechcapitalfx@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✅</span>
+          <div>
+            <div class="contact-item-label">Step 4</div>
+            <div class="contact-item-val">Confirmation &amp; access granted within 24 hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title" id="modalTitle">Subscribe</div>
+    <div class="modal-sub">Fill in your details below. Make your EFT payment using the banking details shown, then send proof of payment to sunechcapitalfx@gmail.com.</div>
+    <div class="modal-plan-label">
+      <span id="modalPlanName">Plan</span>
+      <span id="modalPlanPrice">$50/month</span>
+    </div>
+    <!-- BANKING DETAILS -->
+    <div class="banking-details">
+      <div class="banking-details-title">Payment — Bank Transfer</div>
+      <div class="banking-row">
+        <span class="banking-label">Bank</span>
+        <span class="banking-value">FNB / RMB</span>
+      </div>
+      <div class="banking-row">
+        <span class="banking-label">Account Holder</span>
+        <span class="banking-value">Sunech Capital Fx (Pty) Ltd</span>
+      </div>
+      <div class="banking-row">
+        <span class="banking-label">Account Type</span>
+        <span class="banking-value">Gold Business Account</span>
+      </div>
+      <div class="banking-row">
+        <span class="banking-label">Account Number</span>
+        <span class="banking-value highlight-val">63043882968</span>
+      </div>
+      <div class="banking-row">
+        <span class="banking-label">Branch Code</span>
+        <span class="banking-value highlight-val">250655</span>
+      </div>
+    </div>
+
+    <div class="modal-field">
+      <label>Full Name</label>
+      <input type="text" placeholder="e.g. Alex Johnson">
+    </div>
+    <div class="modal-field">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="modal-field">
+      <label>WhatsApp Number (optional)</label>
+      <input type="tel" placeholder="+27 XX XXX XXXX">
+    </div>
+    <button class="modal-submit" onclick="submitModal()">Confirm & Request Access</button>
+    <p class="modal-note">Make your EFT payment using the banking details above. Then email your proof of payment to sunechcapitalfx@gmail.com with your name as reference. Access confirmed within 24 hours.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Sunech<span style="color:var(--red)">Capital</span>fx</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#modules">Modules</a>
+    <a href="#learn">Lessons</a>
+    <a href="#tools">Tools</a>
+    <a href="#sample-signal">Signals</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-links" style="margin-bottom:1rem;">
+    <a href="mailto:sunechcapitalfx@gmail.com">✉ sunechcapitalfx@gmail.com</a>
+    <a href="https://t.me/SunechCapitalfxx" target="_blank" rel="noopener">✈ Telegram Channel</a>
+    <a href="https://x.com/sunechcapitalfx?s=21" target="_blank" rel="noopener">𝕏 @sunechcapitalfx</a>
+    <a href="https://wa.me/27624200902" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+  <p>SunechCapitalfx is a free educational resource. Trading forex involves significant risk. This content is for learning purposes only and does not constitute financial advice.</p>
+  <p style="margin-top:0.5rem;">© 2026 SunechCapitalfx — All rights reserved</p>
+</footer>
+
+<script>
+// TICKER
+const pairs = [
+  ['EUR/USD','1.0847','+0.23%','up'],['GBP/USD','1.2714','+0.41%','up'],
+  ['USD/JPY','149.82','-0.18%','dn'],['AUD/USD','0.6531','+0.15%','up'],
+  ['USD/CHF','0.9017','-0.09%','dn'],['EUR/GBP','0.8531','-0.12%','dn'],
+  ['USD/CAD','1.3622','+0.07%','up'],['NZD/USD','0.5987','+0.29%','up'],
+  ['USD/ZAR','18.42','-0.35%','dn'],['EUR/JPY','162.54','+0.11%','up']
+];
+const track = document.getElementById('tickerTrack');
+const pairHTML = pairs.map(p =>
+  `<div class="ticker-item"><span class="pair">${p[0]}</span><span>${p[1]}</span><span class="${p[3]}">${p[2]}</span></div>`
+).join('');
+track.innerHTML = pairHTML + pairHTML; // duplicate for seamless loop
+
+// LESSON TABS
+function showLesson(id, btn) {
+  document.querySelectorAll('.lesson-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.lesson-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('lesson-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function scrollToLesson(id) {
+  document.getElementById('learn').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    const tabs = document.querySelectorAll('.lesson-tab');
+    const map = {what:0, pairs:1, pips:2, analysis:3, candles:4, indicators:5, risk:6, plan:7, psychology:8};
+    showLesson(id, tabs[map[id]]);
+  }, 400);
+}
+
+// CALCULATORS
+function calcPip() {
+  const pipSize = parseFloat(document.getElementById('pipPair').value);
+  const lot = parseFloat(document.getElementById('pipLot').value);
+  const pipVal = (pipSize * lot).toFixed(2);
+  document.getElementById('pipResult').innerHTML =
+    `<span class="result-val">$${pipVal}</span>per pip per lot`;
+}
+
+function calcPosition() {
+  const bal = parseFloat(document.getElementById('posBalance').value) || 0;
+  const risk = parseFloat(document.getElementById('posRisk').value) || 1;
+  const sl = parseFloat(document.getElementById('posSL').value) || 1;
+  const pipVal = parseFloat(document.getElementById('posPipVal').value) || 10;
+  const riskAmt = bal * (risk / 100);
+  const lots = riskAmt / (sl * pipVal);
+  const lotStr = lots.toFixed(2);
+  document.getElementById('posResult').innerHTML =
+    `<span class="result-val">${lotStr} lots</span>Risk $${riskAmt.toFixed(2)} on this trade`;
+}
+
+// CHART
+const canvas = document.getElementById('forexChart');
+const ctx = canvas.getContext('2d');
+let chartType = 'line';
+let chartData = [];
+
+function genData(n) {
+  const data = [];
+  let price = 1.0820;
+  for (let i = 0; i < n; i++) {
+    price += (Math.random() - 0.48) * 0.002;
+    price = Math.max(1.07, Math.min(1.10, price));
+    const open = price;
+    const close = price + (Math.random() - 0.5) * 0.001;
+    const high = Math.max(open, close) + Math.random() * 0.0008;
+    const low = Math.min(open, close) - Math.random() * 0.0008;
+    data.push({ open, close, high, low });
+  }
+  return data;
+}
+
+function ma(data, period) {
+  return data.map((_, i) => {
+    if (i < period - 1) return null;
+    return data.slice(i - period + 1, i + 1).reduce((s, d) => s + d.close, 0) / period;
+  });
+}
+
+function drawChart() {
+  const W = canvas.clientWidth || 900;
+  const H = 260;
+  canvas.width = W;
+  canvas.height = H;
+  const pad = {t: 20, r: 20, b: 40, l: 70};
+  const dw = W - pad.l - pad.r;
+  const dh = H - pad.t - pad.b;
+  const data = chartData;
+  const closes = data.map(d => d.close);
+  const allPrices = data.flatMap(d => [d.high, d.low]);
+  const minP = Math.min(...allPrices) - 0.001;
+  const maxP = Math.max(...allPrices) + 0.001;
+  const priceRange = maxP - minP;
+  const yp = v => pad.t + dh - ((v - minP) / priceRange) * dh;
+  const xp = i => pad.l + (i / (data.length - 1)) * dw;
+  ctx.clearRect(0, 0, W, H);
+
+  // grid
+  ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i <= 5; i++) {
+    const y = pad.t + (i / 5) * dh;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    const val = maxP - (i / 5) * priceRange;
+    ctx.fillStyle = '#888'; ctx.font = '11px DM Mono, monospace'; ctx.textAlign = 'right';
+    ctx.fillText(val.toFixed(4), pad.l - 6, y + 4);
+  }
+  // x labels
+  ctx.textAlign = 'center'; ctx.fillStyle = '#aaa'; ctx.font = '10px DM Mono, monospace';
+  const steps = 6;
+  for (let i = 0; i <= steps; i++) {
+    const idx = Math.floor((i / steps) * (data.length - 1));
+    ctx.fillText(`D${idx + 1}`, xp(idx), H - 10);
+  }
+
+  if (chartType === 'line') {
+    // fill
+    ctx.beginPath();
+    closes.forEach((v, i) => i === 0 ? ctx.moveTo(xp(i), yp(v)) : ctx.lineTo(xp(i), yp(v)));
+    ctx.lineTo(xp(closes.length - 1), pad.t + dh);
+    ctx.lineTo(pad.l, pad.t + dh);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(26,86,219,0.07)';
+    ctx.fill();
+    // line
+    ctx.beginPath();
+    closes.forEach((v, i) => i === 0 ? ctx.moveTo(xp(i), yp(v)) : ctx.lineTo(xp(i), yp(v)));
+    ctx.strokeStyle = '#1A56DB'; ctx.lineWidth = 2; ctx.stroke();
+  } else {
+    // candles
+    const barW = Math.max(2, Math.floor(dw / data.length) - 2);
+    data.forEach((d, i) => {
+      const x = xp(i);
+      const bull = d.close >= d.open;
+      ctx.strokeStyle = bull ? '#1E7A5A' : '#DC2626';
+      ctx.fillStyle = bull ? 'rgba(30,122,90,0.7)' : 'rgba(184,50,50,0.7)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, yp(d.high)); ctx.lineTo(x, yp(d.low)); ctx.stroke();
+      const y = yp(Math.max(d.open, d.close));
+      const h = Math.max(1, Math.abs(yp(d.open) - yp(d.close)));
+      ctx.fillRect(x - barW / 2, y, barW, h);
+    });
+  }
+
+  // MA
+  const maVals = ma(data, 20);
+  ctx.beginPath();
+  let started = false;
+  maVals.forEach((v, i) => {
+    if (v === null) return;
+    if (!started) { ctx.moveTo(xp(i), yp(v)); started = true; }
+    else ctx.lineTo(xp(i), yp(v));
+  });
+  ctx.strokeStyle = '#1E7A5A'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function setChartType(type, btn) {
+  chartType = type;
+  document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  drawChart();
+}
+
+chartData = genData(60);
+window.addEventListener('resize', drawChart);
+setTimeout(drawChart, 100);
+
+// PRICING MODAL
+function openModal(plan, price) {
+  document.getElementById('modalTitle').textContent = 'Subscribe to ' + plan;
+  document.getElementById('modalPlanName').textContent = plan;
+  document.getElementById('modalPlanPrice').textContent = price;
+  document.getElementById('signupModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('signupModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function submitModal() {
+  const btn = document.querySelector('.modal-submit');
+  btn.textContent = '✓ Request received — we\'ll be in touch!';
+  btn.style.background = '#1E7A5A';
+  btn.style.color = '#fff';
+  btn.disabled = true;
+  setTimeout(closeModal, 2200);
+}
+document.getElementById('signupModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+const questions = [
+  { q: 'In the currency pair EUR/USD, which is the base currency?', opts: ['USD (US Dollar)','EUR (Euro)','Both equally','Neither'], ans: 1, exp: 'The base currency is always listed first. EUR is the base, USD is the quote currency.' },
+  { q: 'If EUR/USD moves from 1.0850 to 1.0870, how many pips has it moved?', opts: ['2 pips','20 pips','200 pips','0.002 pips'], ans: 1, exp: 'A pip is the 4th decimal place. 1.0870 - 1.0850 = 0.0020 = 20 pips.' },
+  { q: 'What does a "standard lot" in forex equal?', opts: ['1,000 units','10,000 units','100,000 units','1,000,000 units'], ans: 2, exp: 'A standard lot is 100,000 units of the base currency. A mini lot is 10,000, and a micro lot is 1,000.' },
+  { q: 'The spread in forex refers to:', opts: ['The broker\'s leverage offered','The difference between bid and ask price','The range of a daily candle','The pip value of a pair'], ans: 1, exp: 'The spread is the difference between the buy (ask) and sell (bid) price. It\'s the primary way retail brokers earn revenue.' },
+  { q: 'Which forex session typically has the highest trading volume?', opts: ['Sydney session','Tokyo session','London session','London–New York overlap'], ans: 3, exp: 'The overlap between London and New York sessions (13:00–17:00 UTC) produces the highest liquidity and volume.' },
+  { q: 'What does a "stop-loss" order do?', opts: ['Maximises profit automatically','Closes a trade at a predefined loss level','Pauses trading during high volatility','Locks in a fixed spread'], ans: 1, exp: 'A stop-loss automatically closes your position when price reaches a predefined level, limiting your potential loss.' },
+  { q: 'If USD/JPY is quoted at 149.50, what does this mean?', opts: ['1 JPY buys 149.50 USD','1 USD buys 149.50 JPY','149.50 USD equals 1 JPY','Neither currency has a defined base'], ans: 1, exp: 'The base currency (USD) is always 1 unit. USD/JPY = 149.50 means 1 US Dollar buys 149.50 Japanese Yen.' },
+];
+
+let qi = 0, answered = false;
+
+function loadQuestion() {
+  if (qi >= questions.length) {
+    document.getElementById('quizQ').textContent = '🎉 Quiz complete! You\'ve reviewed all questions.';
+    document.getElementById('quizOpts').innerHTML = '<button class="quiz-opt" onclick="restartQuiz()">Restart Quiz</button>';
+    document.getElementById('quizFb').textContent = '';
+    document.getElementById('quizNext').style.display = 'none';
+    document.getElementById('quizProg').textContent = '';
+    return;
+  }
+  const q = questions[qi];
+  answered = false;
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizFb').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+  document.getElementById('quizProg').textContent = `${qi + 1} / ${questions.length}`;
+  document.getElementById('quizOpts').innerHTML = q.opts.map((o, i) =>
+    `<button class="quiz-opt" onclick="answer(${i})">${o}</button>`
+  ).join('');
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qi];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns[q.ans].classList.add('correct');
+  if (i !== q.ans) btns[i].classList.add('wrong');
+  document.getElementById('quizFb').textContent = q.exp;
+  document.getElementById('quizNext').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  qi++;
+  loadQuestion();
+
+// HAMBURGER NAV
+function toggleNav() {
+  const nav = document.getElementById('navLinks');
+  const btn = document.getElementById('navHamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navHamburger').classList.remove('open');
+}
+
+// FAQ ACCORDION
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+
+}
+
+function restartQuiz() {
+  qi = 0;
+  loadQuestion();
+
+// HAMBURGER NAV
+function toggleNav() {
+  const nav = document.getElementById('navLinks');
+  const btn = document.getElementById('navHamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navHamburger').classList.remove('open');
+}
+
+// FAQ ACCORDION
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+
+}
+
+loadQuestion();
+
+// HAMBURGER NAV
+function toggleNav() {
+  const nav = document.getElementById('navLinks');
+  const btn = document.getElementById('navHamburger');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navHamburger').classList.remove('open');
+}
+
+// FAQ ACCORDION
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+
+</script>
+
+</body>
+</html>
